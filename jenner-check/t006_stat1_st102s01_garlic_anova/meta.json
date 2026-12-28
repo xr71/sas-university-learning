@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_stat1_st102s01_garlic_anova",
+  "source_file": "stat1/ECST142/solutions/st102s01.sas",
+  "source_blob_sha": "9f2ad5c8aa4bd9666671aa3f995cd17430c178a7",
+  "source_commit": "ae61e6868b932a72f869982ba138337f93ca72fd",
+  "notes": "Script copied byte-for-byte; autoexec.sas rebuilds the course data it reads from the data steps in the repo's own createdata.sas / data/pg3m6.sas (library path set to '.')."
+}

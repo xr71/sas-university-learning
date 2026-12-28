@@ -1,0 +1,30 @@
+                                           Regression of % Body Fat on Weight      05:11 Monday, December 28, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: PctBodyFat2                                             
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  2487.24736  2487.24736     43.61    <.0001
+                         Error                  98  5589.07454    57.03137                    
+                         Corrected Total        99  8076.32190                                
+
+                               Root MSE             7.55191    R-Square            0.3080
+                               Dependent Mean      18.19100    Adj R-Sq            0.3009
+                               Coeff Var           41.51455
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -8.96450   4.18079     -2.14    0.0345
+                              Weight            1    0.15346   0.02324      6.60    <.0001
+

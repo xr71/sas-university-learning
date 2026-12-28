@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_stat1_st107s01_safety_freq",
+  "source_file": "stat1/ECST142/solutions/st107s01.sas",
+  "source_blob_sha": "c2e548f852e54e58ccddd324f56dec528834b060",
+  "source_commit": "ae61e6868b932a72f869982ba138337f93ca72fd",
+  "notes": "Script copied byte-for-byte; autoexec.sas rebuilds the course data it reads from the data steps in the repo's own createdata.sas / data/pg3m6.sas (library path set to '.')."
+}

@@ -1,0 +1,71 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course data library, rebuilt from the repo's createdata.sas */
+5          libname STAT1 ".";
+NOTE: Libref STAT1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_6b9ccefbb56d4e6dad2f1daebc809e5c
+6
+7          data STAT1.Garlic;
+8              input @1 BedID 3.
+9                    @5 Fertilizer 1.
+10                   @7 BulbWt 12.9;
+11         cards;
+44         ;
+45         run;
+
+NOTE: The data set STAT1.GARLIC has 32 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /*st102s01.sas*/  /*Part A*/
+48         proc means data=STAT1.Garlic;
+49            var BulbWt;
+50            class Fertilizer;
+51            title 'Descriptive Statistics of BulbWt by Fertilizer';
+52         run;
+NOTE: There were 32 observations read from the data set STAT1.GARLIC.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         proc sgplot data=STAT1.Garlic;
+55             vbox BulbWt / category=Fertilizer
+56                           connect=mean;
+57             title "Bulb Weight Differences across Fertilizers";
+58         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+59
+60         title;
+61
+62         /*st102s01.sas*/  /*Part B*/
+63         ods graphics;
+NOTE: ODS Graphics is ON (format=SVG).
+64
+65         proc glm data=STAT1.Garlic plots=diagnostics;
+66             class Fertilizer;
+67             model BulbWt=Fertilizer;
+68             means Fertilizer / hovtest=levene;
+69             title "One-Way ANOVA with Fertilizer as Predictor";
+70         run;
+71         quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         title;
+74

@@ -1,0 +1,81 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course data library, rebuilt from the repo's data/pg3m6.sas */
+5          libname pg3 ".";
+NOTE: Libref PG3 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_4b605f09d1484e24897bba2c243ff6cb
+6
+7          data pg3.POPULATION_TOP25COUNTRIES;
+8            infile datalines dsd truncover;
+9            input Continent:$13. CountryCodeName:$22. Pop2000:32. Pop2017:32. PctGrowthAvgYr:32.;
+10         datalines4;
+36         ;;;;
+37
+
+NOTE: The data set PG3.POPULATION_TOP25COUNTRIES has 25 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38         *Scenario 1;
+39         data work.PctGrowth18Yrs;
+40             length Continent $ 13 Country $ 18;
+41             set pg3.population_top25countries;
+42             Country=scan(CountryCodeName,2,'-');
+43             PctGrowth18Yrs=(Pop2017-Pop2000)/Pop2000*100;
+44             drop CountryCodeName;
+45             format Pop2000 Pop2017 comma16. PctGrowth18Yrs 5.1;
+46         run;
+
+NOTE: There were 25 observations read from the data set PG3.POPULATION_TOP25COUNTRIES.
+NOTE: The data set WORK.PCTGROWTH18YRS has 25 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         *Scenario 2;
+49         proc sort data=pg3.population_top25countries
+50                   out=work.continent_sorted;
+51             by Continent descending Pop2017;
+52         run;
+NOTE: There were 25 observations read from the data set PG3.POPULATION_TOP25COUNTRIES.
+NOTE: The data set WORK.CONTINENT_SORTED has 25 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         data work.PctGrowth18Yrs_Cont;
+55             set work.continent_sorted;
+56             by Continent;
+57             if first.Continent=1 then do;
+58                Count=0; Pop2000Total=0; Pop2017Total=0;
+59             end;
+60             Count+1;
+61             Pop2000Total+Pop2000;
+62             Pop2017Total+Pop2017;
+63             if last.Continent=1 then do;
+64                PctGrowth18Yrs_Cont=
+65                   (Pop2017Total-Pop2000Total)/Pop2000Total*100;
+66                output;
+67             end;
+68             format Pop2000Total Pop2017Total comma16.
+69                    PctGrowth18Yrs_Cont 5.1;
+70             keep Continent Count Pop2000Total
+71                  Pop2017Total PctGrowth18Yrs_Cont;
+72         run;
+
+NOTE: There were 25 observations read from the data set WORK.CONTINENT_SORTED.
+NOTE: The data set WORK.PCTGROWTH18YRS_CONT has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

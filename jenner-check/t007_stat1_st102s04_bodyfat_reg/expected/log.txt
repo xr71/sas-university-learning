@@ -1,0 +1,57 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course data library, rebuilt from the repo's createdata.sas */
+5          libname STAT1 ".";
+NOTE: Libref STAT1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_20a0b06c8db14b1b9698735835ba1023
+6
+7          data STAT1.BodyFat;
+8              input Case PctBodyFat1 PctBodyFat2 Density Age Weight Height
+9                  Adioposity FatFreeWt Neck Chest Abdomen Hip Thigh
+10                 Knee Ankle Biceps Forearm Wrist;
+11             datalines;
+264        ;
+265        run;
+
+NOTE: The data set STAT1.BODYFAT has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+266
+267        data STAT1.BodyFat2;
+268            set STAT1.BodyFat;
+269
+270            if Height=29.5 then
+271                Height=69.5;
+272        run;
+
+NOTE: There were 100 observations read from the data set STAT1.BODYFAT.
+NOTE: The data set STAT1.BODYFAT2 has 100 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+273
+274        /*st102s04.sas*/
+275        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+276
+277        proc reg data=STAT1.BodyFat2;
+278            model PctBodyFat2=Weight;
+279            title "Regression of % Body Fat on Weight";
+280        run;
+281        quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+282
+283        title;
+284
