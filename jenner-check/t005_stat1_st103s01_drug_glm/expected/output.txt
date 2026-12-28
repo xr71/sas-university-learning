@@ -1,0 +1,78 @@
+                                                   The Jenner System               05:11 Monday, December 28, 2026     1
+
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              DrugDose         4  1 2 3 4 
+                                              Disease          3  A B C   
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+                                                   The Jenner System               05:11 Monday, December 28, 2026     2
+
+                                                   The GLM Procedure
+                                              Dependent Variable: BloodP                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                  11  27930.90129   2539.17284      7.28    <.0001
+                        Error                  88  30710.05871    348.97794                    
+                        Corrected Total        99  58640.96000                                 
+
+                                       R-Square  Coeff Var  Root MSE  BloodP Mean
+                                       --------  ---------  --------  -----------
+                                       0.476304  -753.2642  18.68095    -2.480000
+
+                        Source                  DF    Type I SS  Mean Square   F Value    Pr > F
+                        ----------------  --------  -----------  -----------  --------  --------
+                        DrugDose                 3    844.02240    281.34080      0.81    0.4938
+                        Disease                  2  15179.49981   7589.74991     21.75    <.0001
+                        DrugDose*Disease         6  11907.37908   1984.56318      5.69    <.0001
+
+                        Source                  DF  Type III SS  Mean Square   F Value    Pr > F
+                        ----------------  --------  -----------  -----------  --------  --------
+                        DrugDose                 3    810.39215    270.13072      0.77    0.5116
+                        Disease                  2  14011.41028   7005.70514     20.07    <.0001
+                        DrugDose*Disease         6  11907.37908   1984.56318      5.69    <.0001
+
+
+                                                   The Jenner System               05:11 Monday, December 28, 2026     3
+
+                                                   The GLM Procedure
+                                                  Least Squares Means       
+
+                                           DrugDose  Disease   BloodP LSMEAN
+                                           --------  --------  -------------
+                                           1         A             2.7142857
+                                           1         B            -3.5555556
+                                           1         C            -1.8750000
+                                           2         A            -6.0909091
+                                           2         B            10.8571429
+                                           2         C            -5.0000000
+                                           3         A           -33.7142857
+                                           3         B            18.0000000
+                                           3         C            -2.1428571
+                                           4         A           -23.3846154
+                                           4         B            33.5555556
+                                           4         C            -3.2727273
+
+
+                                                   The Jenner System               05:11 Monday, December 28, 2026     4
+
+                                                   The GLM Procedure
+                                                  Least Squares Means                       
+                                                                
+                                  DrugDose*Disease Effect Sliced by Disease for BloodP      
+
+                                                     Sum of                                 
+                            Disease         DF      Squares  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            A                3  6426.630527  2142.210176      6.14    0.0008
+                            B                3  6356.165079  2118.721693      6.07    0.0008
+                            C                3    40.086039    13.362013      0.04    0.9899
+

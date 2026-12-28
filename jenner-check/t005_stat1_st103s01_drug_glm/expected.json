@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-28T05:11:39.759983Z",
+  "_captured_run_id": "r_4c2315f881fe4ebc81a1a6796380f3dd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE FORMAT used (Total process time):",
+    "NOTE: The data set STAT1.DRUG has 100 observations and 4 variables.",
+    "NOTE: PROCEDURE SGPLOT used (Total process time):",
+    "NOTE: PROCEDURE GLM used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

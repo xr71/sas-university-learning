@@ -1,0 +1,88 @@
+                                     Descriptive Statistics of BulbWt by Fertilizer                                    1
+                                                                                   05:11 Monday, December 28, 2026
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : BulbWt
+
+                                 N
+                 Fertilizer    Obs     N            Mean         Std Dev         Minimum         Maximum
+               -----------------------------------------------------------------------------------------
+                          1      8     8       0.2353998       0.0254092       0.2047856       0.2726395
+
+                          2      8     8       0.2051141       0.0222098       0.1758361       0.2408676
+
+                          3      8     8       0.2424075       0.0386855       0.1638284       0.2813780
+
+                          4      8     8       0.1737649       0.0444702       0.1092144       0.2433058
+               -----------------------------------------------------------------------------------------
+
+
+                                       One-Way ANOVA with Fertilizer as Predictor                                      2
+                                                                                   05:11 Monday, December 28, 2026
+
+                                                   The GLM Procedure
+                                                Class Level Information    
+
+                                             Class         Levels  Values  
+                                             ----------  --------  --------
+                                             Fertilizer         4  1 2 3 4 
+
+                                         Number of Observations Read        32
+                                         Number of Observations Used        32
+
+
+                                       One-Way ANOVA with Fertilizer as Predictor                                      3
+                                                                                   05:11 Monday, December 28, 2026
+
+                                                   The GLM Procedure
+                                               Dependent Variable: BulbWt                      
+
+                                                        Sum of                                 
+                         Source                 DF     Squares  Mean Square   F Value    Pr > F
+                         ---------------  --------  ----------  -----------  --------  --------
+                         Model                   3  0.02370114   0.00790038      6.85    0.0013
+                         Error                  28  0.03229141   0.00115326                    
+                         Corrected Total        31  0.05599255                                 
+
+                                       R-Square  Coeff Var  Root MSE  BulbWt Mean
+                                       --------  ---------  --------  -----------
+                                       0.423291   15.85633  0.033960     0.214172
+
+                           Source            DF   Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  ----------  -----------  --------  --------
+                           Fertilizer         3  0.02370114   0.00790038      6.85    0.0013
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           Fertilizer         3   0.02370114   0.00790038      6.85    0.0013
+
+
+                                       One-Way ANOVA with Fertilizer as Predictor                                      4
+                                                                                   05:11 Monday, December 28, 2026
+
+                                                   The GLM Procedure
+                                                            
+                                    Levene's Test for Homogeneity of BulbWt Variance      
+                                      ANOVA of Squared Deviations from Group Means        
+
+                                                      Sum of      Mean                    
+                              Source            DF   Squares    Square   F Value    Pr > F
+                              ----------  --------  --------  --------  --------  --------
+                              Fertilizer         3   9.13E-6  3.043E-6      1.54    0.2257
+                              Error             28  0.000055  1.974E-6                    
+
+
+                                       One-Way ANOVA with Fertilizer as Predictor                                      5
+                                                                                   05:11 Monday, December 28, 2026
+
+                                                   The GLM Procedure
+
+                            Level of                          ------------BulbWt-----------
+                            Fertilizer                  N             Mean          Std Dev
+                            ------------     ------------     ------------     ------------
+                            1                           8       0.23539981       0.02540915
+                            2                           8       0.20511406       0.02220977
+                            3                           8       0.24240747       0.03868547
+                            4                           8       0.17376488       0.04447015
+

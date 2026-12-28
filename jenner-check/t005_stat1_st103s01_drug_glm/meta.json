@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_stat1_st103s01_drug_glm",
+  "source_file": "stat1/ECST142/solutions/st103s01.sas",
+  "source_blob_sha": "58d1f4d8a72aed3fba0ae635939540b996ddcb44",
+  "source_commit": "ae61e6868b932a72f869982ba138337f93ca72fd",
+  "notes": "Script copied byte-for-byte; autoexec.sas rebuilds the course data it reads from the data steps in the repo's own createdata.sas / data/pg3m6.sas (library path set to '.')."
+}

@@ -1,0 +1,76 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course data library, rebuilt from the repo's createdata.sas */
+5          libname STAT1 ".";
+NOTE: Libref STAT1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f7cc0440556a465f934b2585c52b12ec
+6
+7          data STAT1.Safety;
+8              input @1 Unsafe 1. @3 Size 1. @5 Weight 2. @8 Region $9. @18 Type $13.;
+9              datalines;
+106        ;
+107        run;
+
+NOTE: The data set STAT1.SAFETY has 96 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        /*st107s01.sas*/  /*Part A*/
+110        ods graphics off;
+NOTE: ODS Graphics is OFF.
+111        proc freq data=STAT1.safety;
+112            tables Unsafe Type Region Size;
+113            title "Safety Data Frequencies";
+114        run;
+NOTE: There were 96 observations read from the data set STAT1.SAFETY.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+117
+118        /*st107s01.sas*/  /*Part B*/
+119        proc format;
+120           value safefmt 0='Average or Above'
+121                         1='Below Average';
+122        run;
+NOTE: Format SAFEFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123
+124        proc freq data=STAT1.safety;
+125            tables Region*Unsafe / expected chisq relrisk;
+126            format Unsafe safefmt.;
+127            title "Association between Unsafe and Region";
+128        run;
+NOTE: There were 96 observations read from the data set STAT1.SAFETY.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129
+130        /*st107s01.sas*/  /*Part C*/
+131        proc freq data=STAT1.safety;
+132            tables Size*Unsafe / chisq measures cl;
+133            format Unsafe safefmt.;
+134            title "Association between Unsafe and Size";
+135        run;
+NOTE: There were 96 observations read from the data set STAT1.SAFETY.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

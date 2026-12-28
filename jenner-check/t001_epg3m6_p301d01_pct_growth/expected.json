@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-28T05:11:39.756115Z",
+  "_captured_run_id": "r_4b605f09d1484e24897bba2c243ff6cb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PG3.POPULATION_TOP25COUNTRIES has 25 observations and 5 variables.",
+    "NOTE: The data set WORK.PCTGROWTH18YRS has 25 observations and 6 variables.",
+    "NOTE: The data set WORK.CONTINENT_SORTED has 25 observations and 5 variables.",
+    "NOTE: PROCEDURE SORT used (Total process time):",
+    "NOTE: The data set WORK.PCTGROWTH18YRS_CONT has 5 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

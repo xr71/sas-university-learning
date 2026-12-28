@@ -1,0 +1,39 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* course data library, rebuilt from the repo's createdata.sas */
+5          libname STAT1 ".";
+NOTE: Libref STAT1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_075fa7835ba44556b8e24dee1f51ae2f
+6
+7          data STAT1.Safety;
+8              input @1 Unsafe 1. @3 Size 1. @5 Weight 2. @8 Region $9. @18 Type $13.;
+9              datalines;
+106        ;
+107        run;
+
+NOTE: The data set STAT1.SAFETY has 96 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        /*st107s02.sas*/
+110        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+111        proc logistic data=STAT1.safety plots(only)=(effect oddsratio);
+112            model Unsafe(event='1')=Weight / clodds=pl;
+113            title 'LOGISTIC MODEL (1):Unsafe=Weight';
+114        run;
+NOTE: PROC LOGISTIC is modeling the probability that Unsafe=1.
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: There were 96 observations read from the data set STAT1.SAFETY.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+115
